@@ -1,0 +1,15 @@
+{
+  "spec_revision": "<approved-specification-commit>",
+  "code_revision": "<tested-code-commit>",
+  "started_at": "<ISO-8601-timestamp>",
+  "finished_at": "<ISO-8601-timestamp>",
+  "results": [
+    {
+      "test_id": "<stable-test-id>",
+      "capability": "spec/capabilities/<capability>",
+      "outcome": "not-run",
+      "summary": "<Outcome explanation>",
+      "evidence": []
+    }
+  ]
+}
