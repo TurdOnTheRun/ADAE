@@ -1,10 +1,13 @@
 ---
 id: <stable-unique-test-id>
+evaluator: automated
 ---
 
 # <Acceptance test name>
 
 <!-- Copy directly to tests/<descriptive-name>.md. Planning may change this specification; implementation must preserve it and its expected results and reference fixtures. -->
+
+<!-- Evaluator: automated = runner decides; agent = evaluation agent judges evidence; human = person judges. Automated code references this ID through runner metadata; multiple executable tests may share it. -->
 
 ## Requirement
 
@@ -24,4 +27,4 @@ id: <stable-unique-test-id>
 
 ## Evaluation
 
-<Automated tooling, agent, or human; how the result is assessed and what evidence is required. Store run outcomes and evidence separately from this specification. Human evaluation remains pending until performed.>
+<How the declared evaluator determines pass/fail and what evidence is required. Automated acceptance passes only when every mapped test executes and passes. Store outcomes and evidence separately; human evaluation remains pending until performed.>
