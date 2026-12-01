@@ -1,12 +1,12 @@
 ---
-id: <stable-unique-test-id>
+id: <stable-unique-criterion-id>
 evaluator: automated
 required_from: dev
 ---
 
-# <Acceptance test name>
+# <Acceptance criterion name>
 
-<!-- Place directly under tests/. evaluator: automated | agent | human. required_from: dev | test. Executable tests reference this ID; multiple tests may share it. -->
+<!-- Place directly under acceptance/. evaluator: automated | agent | human. required_from: dev | test. Executable tests reference this criterion's ID; multiple tests may verify it. -->
 
 ## Requirement
 

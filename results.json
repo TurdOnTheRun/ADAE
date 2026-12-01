@@ -1,14 +1,13 @@
 {
-  "planning_revision": "<first-spec-commit>",
-  "spec_revision": "<evaluated-specification-commit>",
-  "code_revision": "<tested-code-commit>",
+  "revision": "<evaluated-git-commit>",
   "gate": "dev",
   "environment": "<execution-environment>",
   "started_at": "<ISO-8601-timestamp>",
   "finished_at": "<ISO-8601-timestamp>",
+  "coverage_findings": [],
   "results": [
     {
-      "test_id": "<stable-test-id>",
+      "criterion_id": "<stable-criterion-id>",
       "capability": "spec/capabilities/<capability>",
       "evaluator": "automated",
       "required_from": "dev",
