@@ -1,27 +1,36 @@
 # Acceptance Driven Agentic Engineering (ADAE)
 
-- Store the specification in `spec/`, with recursively nested `capabilities/`; no fixed epic or feature levels.
-- Each node has `description.md` (purpose), `rules/` (constraints), `tests/` (acceptance), and optional `fixtures/`.
-- Store each rule and acceptance test in its own Markdown file with a stable `id` in YAML frontmatter. Test IDs are unique; rule IDs repeat only to override an ancestor rule.
-- Organize rules under `engineering/`, `interface/`, and `domain/` as needed. Interface includes shared accessibility conventions; acceptance tests verify concrete accessible behavior.
-- Tests define behavior, scope, and interactions. Untested behavior is not promised; prohibitions require tests.
-- Tests at any level can exercise its descendants together. Ancestor acceptance requirements still apply.
-- Rules cascade. The nearest definition of the same rule ID wins; other rules accumulate.
-- Tests link directly to separate fixtures using relative Markdown links; no per-test folders or symlinks. Store shared fixtures once at the nearest common ancestor. Keep generated evidence separate.
-- Planning may change acceptance tests. Implementation must preserve them, including expected results and reference fixtures; changes require returning to planning.
-- Planning and implementation are session modes, not capability statuses. Finish planning changes to existing capabilities within the session; commit and push after every planning session to preserve and share its history.
-- Track each capability's own status in `description.md` frontmatter: `draft` (new, incompletely planned), `planned` (ready for first implementation), `changes-planned` (previously implemented, with agreed changes), or `implemented` (implementation complete, verification separate). Existing capabilities never return to `draft`.
-- Implementation targets selected `planned` or `changes-planned` capabilities, then marks them `implemented` and evaluates their acceptance tests. Status does not propagate to ancestors.
-- Store run results locally in `.adae/runs/<run-id>/results.json`, with evidence alongside in `evidence/`; keep runs out of Git. Record specification and code commits, using committed inputs. Keep results as a flat list with each test's owning capability; derive own/subtree summaries by capability when displayed. Previous passes do not verify changed code or specifications.
-- Agents own implementation-level unit tests in the codebase; these need no acceptance ID and remain part of the development gate.
-- Focus on developing correct features; production monitoring is outside scope.
+## Specification
 
-Root templates: `description.md`, `rule.md`, `test.md`, and `results.json`. Result outcomes: `passed`, `failed`, `blocked`, `pending-human`, or `not-run`; include every selected test.
+- Use `spec/` with recursive `capabilities/`. Each node has `description.md` (purpose and status), `rules/`, `tests/`, and optional `fixtures/`.
+- One Markdown file per rule or acceptance test, with a stable frontmatter `id`. Acceptance IDs are unique; repeating an ancestor's rule ID overrides it. Other rules accumulate.
+- Group rules under `engineering/`, `interface/`, and `domain/` as needed. Interface includes accessibility conventions; tests verify concrete behavior.
+- Tests define behavior, scope, and interactions; untested behavior is not promised. Prohibitions require tests. Ancestor acceptance requirements still apply.
+- Link fixtures directly with relative Markdown links. Share assets at the nearest common ancestor; no symlinks or per-test folders.
+- Capability status describes only its own lifecycle: `draft` (new, incompletely planned), `planned` (ready for first implementation), `implemented` (previously implemented and active). Added criteria do not reset `implemented`; results determine current acceptance. Status does not propagate upward.
 
-## Evaluation
+## Dev flow
 
-- Each test declares `evaluator`: `automated` (runner decides), `agent` (evaluation agent judges evidence), or `human` (person judges). Who launches the test does not determine its type.
-- The evaluation agent selects tests owned by `implemented` and `changes-planned` capabilities, runs automated tests, evaluates agent tests, requests human verdicts, and records combined results and evidence. Human tests remain `pending-human` until evaluated; evaluation changes neither specifications nor capability status.
-- Automated implementations reference acceptance IDs through runner metadata, individually or as groups; Markdown does not reference code paths. Multiple executable tests may share one acceptance ID.
-- One project command runs the automated suite and reports machine-readable results. Aggregate one outcome per acceptance ID: pass only when at least one test maps to it and every mapped test executes and passes. Failures fail acceptance; blocked, skipped, expected-failure, or incomplete execution cannot pass. Missing mappings are `not-run`; unknown IDs are reporting errors. Preserve individual results as evidence.
-- Reconcile every selected automated ID with the report; group the combined flat results by owning capability for display. A passing mapping provides traceability, not proof that assertions fully cover the requirement.
+1. **Planning:** define or revise the specification. Finish changes to existing capabilities within the session; new capabilities may remain `draft`. Commit and push after every planning session.
+2. **Implementation:** sync safely with the remote and inspect planning changes since the relevant baseline. Implement the requested `planned` or `implemented` capabilities; a Git change does not authorize unrelated planned work. Preserve the agreed specification, including rules, expected results, and reference fixtures; only lifecycle status may advance to `implemented`. Requirement changes return to planning.
+3. **Evaluation:** the evaluation agent runs acceptance tests for implemented capabilities within the agreed scope, including newly implemented capabilities and relevant ancestor/regression tests. It collects automated verdicts, judges agent tests, and requests explicit human verdicts with evidence. It changes neither specifications nor capability status.
+4. **Completion:** fix blocking failures within scope and reevaluate. Finalize only when required acceptance tests and the development gate pass; otherwise report blockers, pending human verdicts, or work requiring expanded scope/replanning.
+
+These activities belong to **dev**. Production monitoring is outside scope. Project setup, commands, reports, and stage environments belong in the adopting project's `AGENTS.md` under `## ADAE`.
+
+## Evaluation and gates
+
+- Test frontmatter declares `evaluator`: `automated` (runner decides), `agent` (evaluation agent judges), or `human` (person judges). Who launches the test is irrelevant. Human tests remain `pending-human` until a verdict is supplied.
+- `required_from` defaults to `dev`: required before dev completion. `test` adds requirements for the test stage; `prod` adds requirements before production release. Gates are cumulative. Later requirements may run early but do not block earlier gates; deferral is not a pass.
+- Automated implementations reference acceptance IDs via runner metadata, individually or in groups; Markdown does not reference code paths. Multiple executable tests may share one acceptance ID.
+- One project command runs the automated suite with machine-readable results. Aggregate one outcome per ID: pass requires at least one mapped test and every mapped test executing and passing. Failures fail acceptance; blocked, skipped, expected-failure, or incomplete execution cannot pass. Missing mappings are `not-run`; unknown IDs are reporting errors.
+- Reconcile every selected automated ID. A required criterion without a valid pass means **not accepted**, even if the suite command succeeds. ID mapping establishes traceability, not completeness of assertions.
+- Agents own code-level unit tests, which need no acceptance ID and remain part of the development gate.
+
+## Results
+
+- Store runs in `.adae/runs/<run-id>/results.json`, evidence in `evidence/`, outside Git. Keep a flat list with each test's owning capability; derive own/subtree summaries for display.
+- Record gate, environment, specification/code commits, and outcomes for every selected test: `passed`, `failed`, `blocked`, `pending-human`, or `not-run`. Evidence paths are relative to the run folder; retain individual executable results.
+- Recorded acceptance runs use committed inputs; ordinary development tests may use uncommitted edits. Historical passes do not verify changed code, specifications, or environments.
+
+Templates: `description.md`, `rule.md`, `test.md`, `results.json`, and `templates/AGENTS.md`.

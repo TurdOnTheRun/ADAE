@@ -1,6 +1,8 @@
 {
   "spec_revision": "<approved-specification-commit>",
   "code_revision": "<tested-code-commit>",
+  "gate": "dev",
+  "environment": "<execution-environment>",
   "started_at": "<ISO-8601-timestamp>",
   "finished_at": "<ISO-8601-timestamp>",
   "results": [
@@ -8,6 +10,7 @@
       "test_id": "<stable-test-id>",
       "capability": "spec/capabilities/<capability>",
       "evaluator": "automated",
+      "required_from": "dev",
       "outcome": "not-run",
       "summary": "<Outcome explanation>",
       "evidence": []

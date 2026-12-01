@@ -1,6 +1,7 @@
 ---
 id: <stable-unique-test-id>
 evaluator: automated
+required_from: dev
 ---
 
 # <Acceptance test name>
@@ -8,6 +9,8 @@ evaluator: automated
 <!-- Copy directly to tests/<descriptive-name>.md. Planning may change this specification; implementation must preserve it and its expected results and reference fixtures. -->
 
 <!-- Evaluator: automated = runner decides; agent = evaluation agent judges evidence; human = person judges. Automated code references this ID through runner metadata; multiple executable tests may share it. -->
+
+<!-- required_from: dev (default), test, or prod. Gates are cumulative; later requirements do not block earlier gates. Deferral is not a pass. -->
 
 ## Requirement
 

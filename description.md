@@ -2,7 +2,7 @@
 status: draft
 ---
 
-<!-- Own status only: draft = new, incompletely planned; planned = ready for first implementation; changes-planned = agreed changes to an implemented capability; implemented = implementation complete, verification separate. Existing capabilities never return to draft. -->
+<!-- Own status only: draft = new, incompletely planned; planned = ready for first implementation; implemented = previously implemented and active. Added criteria do not reset implemented; current acceptance comes from evaluation results. -->
 
 # <Capability name>
 
