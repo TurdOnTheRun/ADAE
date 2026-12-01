@@ -3,6 +3,7 @@
   "code_revision": "<tested-code-commit>",
   "gate": "dev",
   "environment": "<execution-environment>",
+  "scope": ["spec/capabilities/<selected-capability-root>"],
   "started_at": "<ISO-8601-timestamp>",
   "finished_at": "<ISO-8601-timestamp>",
   "results": [
