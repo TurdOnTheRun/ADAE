@@ -9,4 +9,4 @@
 - Automated suite: <command and working directory>.
 - Report contract: <format, output path, and acceptance-ID mapping>.
 - Development gate: <command and working directory; reference the suite above if identical>.
-- Stage differences: <test/prod environment or command differences, only where applicable>.
+- Test stage: <test-environment setup and command differences, if any; rerun all acceptance tests>.

@@ -1,9 +1,9 @@
 {
-  "spec_revision": "<approved-specification-commit>",
+  "planning_revision": "<first-spec-commit>",
+  "spec_revision": "<evaluated-specification-commit>",
   "code_revision": "<tested-code-commit>",
   "gate": "dev",
   "environment": "<execution-environment>",
-  "scope": ["spec/capabilities/<selected-capability-root>"],
   "started_at": "<ISO-8601-timestamp>",
   "finished_at": "<ISO-8601-timestamp>",
   "results": [

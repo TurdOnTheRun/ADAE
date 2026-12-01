@@ -1,7 +1,3 @@
----
-status: draft
----
-
 # <Capability name>
 
 ## Purpose

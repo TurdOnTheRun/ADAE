@@ -6,6 +6,8 @@ required_from: dev
 
 # <Acceptance test name>
 
+<!-- Place directly under tests/. evaluator: automated | agent | human. required_from: dev | test. Executable tests reference this ID; multiple tests may share it. -->
+
 ## Requirement
 
 <The behavior or property that must hold.>
